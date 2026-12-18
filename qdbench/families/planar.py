@@ -2,8 +2,12 @@
 
 Three families share this geometry:
 
-* ``lorentz_steps``    - synthetic, Lorentz-only force, piecewise-constant omega(t).
-* ``lorentz_sinusoid`` - synthetic, Lorentz-only force, omega(t) = b + c cos t.
+* ``lorentz_steps``    - Lorentz-only model (no induced field), piecewise-constant omega(t).
+* ``lorentz_sinusoid`` - Lorentz-only model, omega(t) = b + c cos t.
+
+The Lorentz-only model is not a charged particle in a real field, but it is exactly the flow of the
+quadratic Hamiltonian H(t) = (1/2) Re[e^{i phi(t)} (p_x + i p_y)^2], with v = e^{-i phi} (p_x - i p_y)
+(review by Fable 5.2, adopted 2026-12-18). The problems are posed in (x, v).
 * ``maxwell_steps``    - physical field with the induced (Faraday) electric field,
                          piecewise-constant omega(t), impulsive kicks at switches.
 
@@ -50,13 +54,13 @@ def _period(p):
 class LorentzSteps(Family):
     name = "lorentz_steps"
     dim = 4
-    title = "Synthetic Lorentz-only field, piecewise-constant"
+    title = "Lorentz-only model, piecewise-constant"
 
     def statement(self, p):
         T = _period(p)
         return (
             "A classical particle of unit mass and unit charge moves in the x-y plane under a "
-            "spatially uniform field along z. The field is synthetic and acts only through the "
+            "spatially uniform field along z. In this model the field acts only through the "
             "Lorentz force: there is no induced electric field. With omega(t) = qB(t)/m the "
             "equations of motion are exactly\n"
             "  dx/dt = v_x,  dy/dt = v_y,  dv_x/dt = omega(t) v_y,  dv_y/dt = -omega(t) v_x.\n"
@@ -104,7 +108,7 @@ class LorentzSinusoid(Family):
 
     name = "lorentz_sinusoid"
     dim = 4
-    title = "Synthetic Lorentz-only field, sinusoidal with bias"
+    title = "Lorentz-only model, sinusoidal with bias"
 
     @staticmethod
     def _c_text(c):
@@ -127,7 +131,7 @@ class LorentzSinusoid(Family):
         drive = "b + c cos(t)" if shift == "cos" else "b + c sin(t)"
         return (
             "A classical particle of unit mass and unit charge moves in the x-y plane under a "
-            "spatially uniform field along z. The field is synthetic and acts only through the "
+            "spatially uniform field along z. In this model the field acts only through the "
             "Lorentz force: there is no induced electric field. With omega(t) = qB(t)/m the "
             "equations of motion are exactly\n"
             "  dx/dt = v_x,  dy/dt = v_y,  dv_x/dt = omega(t) v_y,  dv_y/dt = -omega(t) v_x,\n"
@@ -183,7 +187,7 @@ class MaxwellSteps(Family):
         return (
             "A classical particle of unit mass and unit charge moves in the x-y plane in a spatially "
             "uniform, time-dependent magnetic field B(t) along z. The field is a real magnetic field, "
-            "so Faraday's law applies: in the symmetric gauge the induced electric field is "
+            "so it induces an electric field: the azimuthal field about the origin (solenoid geometry), "
             "E = -(1/2) (dB/dt) (-y, x). With z = x + i y and omega(t) = qB(t)/m the equation of "
             "motion is\n"
             "  z'' + i omega(t) z' + (i/2) omega'(t) z = 0.\n"
