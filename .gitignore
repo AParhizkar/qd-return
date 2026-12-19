@@ -13,3 +13,4 @@ note/*.log
 note/*.out
 note/*.synctex.gz
 results/experiments/*/runs/
+results/hard/runs/
