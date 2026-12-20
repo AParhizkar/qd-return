@@ -14,3 +14,4 @@ note/*.out
 note/*.synctex.gz
 results/experiments/*/runs/
 results/hard/runs/
+results/hard/pilots/
