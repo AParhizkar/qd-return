@@ -63,3 +63,10 @@ INSTANCES = [
     dict(key="pt_forced_full", family="piecewise_trap", params=pt(("1", "2*pi", "1"))),
     dict(key="pt_forced_half", family="piecewise_trap", params=pt(("1", "pi", "1"), ("1", "pi", "0"))),
 ]
+
+# Held-out deformations live in private/instances_heldout.py (git-ignored; encrypted copy in
+# data/heldout_backup.enc). When that file is present they are merged back in their original
+# order, so problem ids are reproducible. Without it, only the public core problems are defined.
+from ._private import merge_heldout  # noqa: E402
+
+INSTANCES = merge_heldout(INSTANCES, "instances_heldout.py")

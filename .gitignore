@@ -15,3 +15,7 @@ note/*.synctex.gz
 results/experiments/*/runs/
 results/hard/runs/
 results/hard/pilots/
+
+# Raw model responses (may include held-out problems)
+results/experiments/*/*/responses.jsonl
+results/**/responses.jsonl
