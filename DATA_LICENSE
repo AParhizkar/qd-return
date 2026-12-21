@@ -1,0 +1,8 @@
+The QD-Return problems, answer keys, commitments and results (everything under data/ and results/)
+are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Alireza Parhizkar
+
+Please do not use the benchmark data, or transcripts of model outputs on it, to train models.
+The canary string in every data file marks it for exclusion from training corpora.

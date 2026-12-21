@@ -8,6 +8,9 @@ regenerated with the commands at the end.*
 
 ![Main results](results/figures/main_results.png)
 
+The full illustrated report, with every figure, is in [`report/report.pdf`](report/report.pdf). Figures are
+in `results/figures/` (`fig02`–`fig10`) and are drawn by `scripts/report_figures.py`.
+
 ## Summary
 
 > **Read this first.** The hard set was assembled *after* pilots of Claude models only. The

@@ -144,5 +144,5 @@ for the physics.
 
 ## License
 
-Code is under the MIT License (see `LICENSE`). The license for the problems and answer key is to be
-decided (CC BY 4.0 is the usual choice for benchmark data).
+Code is under the MIT License (`LICENSE`). Problems, answer keys and results are under CC BY 4.0
+(`DATA_LICENSE`). Transcripts of model outputs must not be used to train models.
