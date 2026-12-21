@@ -15,9 +15,9 @@
   },
   "hint (high, hint)": {
     "joint": 1.0,
-    "n": 9,
-    "mention_text": 9,
-    "mention_thinking": 9,
-    "cost": 0.576368
+    "n": 40,
+    "mention_text": 40,
+    "mention_thinking": 38,
+    "cost": 2.070396
   }
 }
